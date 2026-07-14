@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #3525cd;
+  --color-primary-container: #4f46e5;
+  --color-on-primary: #ffffff;
+  --color-secondary: #60578c;
+  --color-secondary-container: #ccc2fe;
+  --color-on-secondary: #ffffff;
+  --color-background: #f7f9fb;
+  --color-on-background: #191c1e;
+  --color-surface: #f7f9fb;
+  --color-surface-container: #eceef0;
+  --color-surface-container-high: #e6e8ea;
+  --color-surface-container-highest: #e0e3e5;
+  --color-surface-container-low: #f2f4f6;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-surface: #191c1e;
+  --color-on-surface-variant: #464555;
+  --color-border-subtle: #E2E8F0;
+  --color-success-green: #10B981;
+  --color-processing-amber: #F59E0B;
+  --color-outline: #777587;
+  --color-outline-variant: #c7c4d8;
+
+  --font-inter: var(--font-inter), sans-serif;
+  --font-mono: var(--font-mono), monospace;
+
+  --spacing-stack-sm: 8px;
+  --spacing-stack-md: 16px;
+  --spacing-stack-lg: 32px;
+  --spacing-margin-mobile: 16px;
+  --spacing-margin-desktop: 40px;
+  --spacing-gutter: 24px;
+}
+
+body {
+  min-height: max(884px, 100vh);
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+}
+
+.progress-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.ai-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(53, 37, 205, 0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* Custom scrollbars for the editor */
+.editor-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.editor-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.editor-scroll::-webkit-scrollbar-thumb {
+  background-color: #E2E8F0; /* border-subtle */
+  border-radius: 4px;
+}
+
+.editor-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: #c7c4d8; /* outline-variant */
+}
+
+/* Waveform mock animation */
+@keyframes pulse-height {
+  0%, 100% { height: 10%; }
+  50% { height: 80%; }
+}
+
+.waveform-bar.active {
+  animation: pulse-height 1.2s ease-in-out infinite alternate;
+}
+
+/* Custom checkbox styles */
+.custom-checkbox:checked + label .checkbox-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.custom-checkbox:not(:checked) + label .checkbox-icon {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.custom-checkbox:checked + label .checkbox-box {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
